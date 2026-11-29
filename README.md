@@ -59,14 +59,15 @@ Shared building blocks: `AuthScaffold`, `AuthGlassField`, `AuthGlassButton`, `Au
 - Settings screen (incl. log out) with persisted °C/°F, dark mode, alerts
 - Unified error handling via `dartz` `Either` (auth + weather + city search)
 - Default city locale lookup + geo `deniedForever` handling
+- Saved cities tab with Hive persistence + weather star toggle
 - GetIt, repositories, use cases, named routes + `ScreenFactory`
 
 ### In progress
-- Remaining bottom-nav tabs (favorites / details placeholders)
+- Remaining bottom-nav tab (forecast details placeholder)
 - Domain entities free of data models
 
 ### Next
-- Saved cities persistence · unit tests · move API keys to env
+- Unit tests · move API keys to env · dark theme polish
 - Real social providers (buttons are UI-ready)
 - Weather alerts delivery (preference is stored)
 

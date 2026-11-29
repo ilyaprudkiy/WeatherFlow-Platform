@@ -23,6 +23,15 @@ abstract final class AppColors {
   static const forecastTrackDark = Color(0xFF374151);
   static const textOnDark = Color(0xFFF3F4F6);
   static const textSecondaryOnDark = Color(0xFF9CA3AF);
+
+  /// Home night canvas. Sits next to [scaffoldDark]; used only by the weather home.
+  static const homeCanvas = Color(0xFF090E15);
+  static const homeText = Color(0xFFF4F6FA);
+  static const homeMuted = Color(0xFFABB6C5);
+  static const homeBorder = Color(0xFF263342);
+  static const homeSurface = Color(0xE6141D29);
+  static const homeAccent = authLinkBlue;
+  static const homeSun = Color(0xFFEAC27A);
   static const textMutedOnDark = Color(0xFF9CA3AF);
   static const dividerDark = Color(0xFF2A3648);
 

@@ -6,7 +6,7 @@ import 'package:weather_app/core/theme/app_decorations.dart';
 import 'package:weather_app/core/utils/temperature_formatter.dart';
 import 'package:weather_app/core/widgets/section_header.dart';
 import 'package:weather_app/feature/settings/presentation/cubit/settings_cubit.dart';
-import 'package:weather_app/feature/weather/data/models/weather_daily_forecast_model.dart';
+import 'package:weather_app/feature/weather/domain/entity/weather_daily_entity.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/cubit/weather_screen_cubit.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/utils/weather_icon_helper.dart';
 
@@ -64,12 +64,12 @@ class DailyForecastWidget extends StatelessWidget {
     );
   }
 
-  double _globalMin(List<WeatherDailyItem> days) {
+  double _globalMin(List<WeatherDailyEntity> days) {
     if (days.isEmpty) return 0;
     return days.map((d) => d.minCelsius).reduce((a, b) => a < b ? a : b);
   }
 
-  double _globalMax(List<WeatherDailyItem> days) {
+  double _globalMax(List<WeatherDailyEntity> days) {
     if (days.isEmpty) return 30;
     return days.map((d) => d.maxCelsius).reduce((a, b) => a > b ? a : b);
   }
@@ -84,7 +84,7 @@ class _DailyRow extends StatelessWidget {
     required this.useCelsius,
   });
 
-  final WeatherDailyItem day;
+  final WeatherDailyEntity day;
   final bool isToday;
   final double globalMin;
   final double globalMax;

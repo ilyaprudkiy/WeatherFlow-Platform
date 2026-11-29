@@ -1,10 +1,10 @@
-import '../../data/models/weather_daily_forecast_model.dart';
+import 'package:weather_app/feature/weather/domain/entity/weather_daily_entity.dart';
 
 class WeatherDailyForecastEntity {
   final String timezone;
-  final List<WeatherDailyItem> days;
+  final List<WeatherDailyEntity> days;
 
-  WeatherDailyForecastEntity({
+  const WeatherDailyForecastEntity({
     required this.timezone,
     required this.days,
   });

@@ -1,6 +1,7 @@
+import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:weather_app/core/error/failure/failure.dart';
 import 'package:weather_app/core/error/mappers/supabase_error_mapper.dart';
-import 'package:weather_app/core/result/result.dart';
 import 'package:weather_app/feature/auth/data/data_sources/auth_remote_data_source.dart';
 import 'package:weather_app/feature/auth/domain/repository/auth_repository.dart';
 
@@ -11,32 +12,32 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this.remoteDataSource, this.errorMapper);
 
   @override
-  Future<ResultVoid> signUp(String email, String password) async {
+  Future<Either<Failure, Unit>> signUp(String email, String password) async {
     try {
       await remoteDataSource.register(password: password, email: email);
-      return okVoid;
+      return right(unit);
     } catch (e) {
-      return Err(errorMapper.map(e, context: 'AuthRepository.signUp'));
+      return left(errorMapper.map(e, context: 'AuthRepository.signUp'));
     }
   }
 
   @override
-  Future<ResultVoid> signIn(String email, String password) async {
+  Future<Either<Failure, Unit>> signIn(String email, String password) async {
     try {
       await remoteDataSource.login(password: password, email: email);
-      return okVoid;
+      return right(unit);
     } catch (e) {
-      return Err(errorMapper.map(e, context: 'AuthRepository.signIn'));
+      return left(errorMapper.map(e, context: 'AuthRepository.signIn'));
     }
   }
 
   @override
-  Future<ResultVoid> signOut() async {
+  Future<Either<Failure, Unit>> signOut() async {
     try {
       await remoteDataSource.logout();
-      return okVoid;
+      return right(unit);
     } catch (e) {
-      return Err(errorMapper.map(e, context: 'AuthRepository.logout'));
+      return left(errorMapper.map(e, context: 'AuthRepository.logout'));
     }
   }
 

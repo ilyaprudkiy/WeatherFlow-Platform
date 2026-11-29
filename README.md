@@ -60,11 +60,11 @@ Shared building blocks: `AuthScaffold`, `AuthGlassField`, `AuthGlassButton`, `Au
 - Unified error handling via `dartz` `Either` (auth + weather + city search)
 - Default city locale lookup + geo `deniedForever` handling
 - Saved cities tab with Hive persistence + weather star toggle
+- Domain entities free of data models (`LocationEntity`, hour/day entities)
 - GetIt, repositories, use cases, named routes + `ScreenFactory`
 
 ### In progress
 - Remaining bottom-nav tab (forecast details placeholder)
-- Domain entities free of data models
 
 ### Next
 - Unit tests · move API keys to env · dark theme polish

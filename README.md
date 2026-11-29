@@ -61,13 +61,14 @@ Shared building blocks: `AuthScaffold`, `AuthGlassField`, `AuthGlassButton`, `Au
 - Default city locale lookup + geo `deniedForever` handling
 - Saved cities tab with Hive persistence + weather star toggle
 - Domain entities free of data models (`LocationEntity`, hour/day entities)
+- API keys via `--dart-define` / local `.env` (`scripts/run_with_env.sh`)
 - GetIt, repositories, use cases, named routes + `ScreenFactory`
 
 ### In progress
 - Remaining bottom-nav tab (forecast details placeholder)
 
 ### Next
-- Unit tests · move API keys to env · dark theme polish
+- Unit tests · dark theme polish
 - Real social providers (buttons are UI-ready)
 - Weather alerts delivery (preference is stored)
 
@@ -108,11 +109,20 @@ lib/
 
 ```bash
 flutter pub get
-flutter run
+cp .env.example .env   # then fill OPENWEATHER_API_KEY and SUPABASE_ANON_KEY
+chmod +x scripts/run_with_env.sh
+./scripts/run_with_env.sh
 ```
 
-> OpenWeather & Supabase keys currently live in  
-> `lib/core/config/configuration/configuration.dart` — will move to local env before public release.
+Or pass secrets explicitly:
+
+```bash
+flutter run \
+  --dart-define=OPENWEATHER_API_KEY=your_key \
+  --dart-define=SUPABASE_ANON_KEY=your_anon_key
+```
+
+Optional: `SUPABASE_URL` (defaults to the project URL). Never commit `.env`.
 
 ---
 

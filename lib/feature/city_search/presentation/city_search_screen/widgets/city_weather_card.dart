@@ -143,6 +143,7 @@ class CityWeatherCard extends StatelessWidget {
       CityCardKind.currentLocation => Icons.near_me_rounded,
       CityCardKind.recent => Icons.history_rounded,
       CityCardKind.popular => null,
+      CityCardKind.saved => Icons.bookmark_rounded,
     };
   }
 }

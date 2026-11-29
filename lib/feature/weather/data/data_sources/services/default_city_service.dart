@@ -1,18 +1,17 @@
 import 'dart:ui';
 
 class DefaultCityService {
-  Map<String, String> cityByLanguage = {
+  final Map<String, String> cityByLanguage = {
     'de': 'Berlin',
-    'ua': 'Kyiv',
+    'uk': 'Kyiv',
     'pl': 'Warsaw',
     'fr': 'Paris',
     'it': 'Rome',
     'es': 'Madrid',
-    'gb': 'London',
-    'us': 'New York'
+    'en': 'London',
   };
 
-  Map<String, String> cityByCountry = {
+  final Map<String, String> cityByCountry = {
     'DE': 'Berlin',
     'UA': 'Kyiv',
     'PL': 'Warsaw',
@@ -26,18 +25,20 @@ class DefaultCityService {
   String getDefaultCity() {
     final locale = PlatformDispatcher.instance.locale;
 
-    final countyCode = locale.countryCode?.toUpperCase();
+    final countryCode = locale.countryCode?.toUpperCase();
     final languageCode = locale.languageCode.toLowerCase();
-    if (countyCode != null) {
-      return cityByCountry[countyCode]!;
+
+    if (countryCode != null) {
+      final city = cityByCountry[countryCode];
+      if (city != null) return city;
     }
-    if (languageCode.contains(languageCode)) {
-      return cityByLanguage[countyCode]!;
-    }
+
+    final cityByLang = cityByLanguage[languageCode];
+    if (cityByLang != null) return cityByLang;
+
     final timeZoneCity = _getCityByTimezone();
-    if (timeZoneCity != null) {
-      return timeZoneCity;
-    }
+    if (timeZoneCity != null) return timeZoneCity;
+
     return 'Berlin';
   }
 

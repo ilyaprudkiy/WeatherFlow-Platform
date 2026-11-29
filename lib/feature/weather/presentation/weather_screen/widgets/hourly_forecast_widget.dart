@@ -4,7 +4,9 @@ import 'package:intl/intl.dart';
 import 'package:weather_app/core/theme/app_colors.dart';
 import 'package:weather_app/core/theme/app_radius.dart';
 import 'package:weather_app/core/theme/app_shadows.dart';
+import 'package:weather_app/core/utils/temperature_formatter.dart';
 import 'package:weather_app/core/widgets/section_header.dart';
+import 'package:weather_app/feature/settings/presentation/cubit/settings_cubit.dart';
 import 'package:weather_app/feature/weather/data/models/weather_hours_model.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/cubit/weather_screen_cubit.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/utils/weather_icon_helper.dart';
@@ -19,6 +21,7 @@ class HourlyForecastWidget extends StatelessWidget {
     final cubit = context.watch<WeatherScreenCubit>();
     final hours = cubit.state.hourlyForecast?.hours ?? [];
     final selectedIndex = cubit.state.selectedHourIndex;
+    final useCelsius = context.watch<SettingsCubit>().state.useCelsius;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +46,10 @@ class HourlyForecastWidget extends StatelessWidget {
                 return _HourSlot(
                   label: _hourLabel(hour, index),
                   iconCode: hour.iconCode,
-                  temperature: hour.temperatureLabel,
+                  temperature: TemperatureFormatter.label(
+                    hour.temperatureCelsius,
+                    useCelsius: useCelsius,
+                  ),
                   isSelected: isSelected,
                   onTap: () => cubit.selectHour(index),
                 );

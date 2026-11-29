@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:weather_app/core/theme/app_colors.dart';
 import 'package:weather_app/core/theme/app_decorations.dart';
+import 'package:weather_app/core/utils/temperature_formatter.dart';
 import 'package:weather_app/core/widgets/section_header.dart';
+import 'package:weather_app/feature/settings/presentation/cubit/settings_cubit.dart';
 import 'package:weather_app/feature/weather/data/models/weather_daily_forecast_model.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/cubit/weather_screen_cubit.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/utils/weather_icon_helper.dart';
@@ -14,6 +16,7 @@ class DailyForecastWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final days = context.watch<WeatherScreenCubit>().state.dailyForecast?.days ?? [];
+    final useCelsius = context.watch<SettingsCubit>().state.useCelsius;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,6 +43,7 @@ class DailyForecastWidget extends StatelessWidget {
                         isToday: index == 0,
                         globalMin: _globalMin(days),
                         globalMax: _globalMax(days),
+                        useCelsius: useCelsius,
                       ),
                       if (!isLast)
                         Padding(
@@ -77,12 +81,14 @@ class _DailyRow extends StatelessWidget {
     required this.isToday,
     required this.globalMin,
     required this.globalMax,
+    required this.useCelsius,
   });
 
   final WeatherDailyItem day;
   final bool isToday;
   final double globalMin;
   final double globalMax;
+  final bool useCelsius;
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +100,14 @@ class _DailyRow extends StatelessWidget {
     final endFraction =
         range <= 0 ? 1.0 : ((day.maxCelsius - globalMin) / range).clamp(0.0, 1.0);
     final barWidth = (endFraction - startFraction).clamp(0.08, 1.0);
+    final minLabel = TemperatureFormatter.label(
+      day.minCelsius,
+      useCelsius: useCelsius,
+    );
+    final maxLabel = TemperatureFormatter.label(
+      day.maxCelsius,
+      useCelsius: useCelsius,
+    );
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
@@ -121,9 +135,9 @@ class _DailyRow extends StatelessWidget {
           buildWeatherIcon(iconCode: day.iconCode, size: 28),
           const SizedBox(width: 12),
           SizedBox(
-            width: 32,
+            width: 36,
             child: Text(
-              day.minLabel,
+              minLabel,
               style: const TextStyle(color: Colors.black45, fontSize: 14),
             ),
           ),
@@ -162,9 +176,9 @@ class _DailyRow extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           SizedBox(
-            width: 36,
+            width: 40,
             child: Text(
-              day.maxLabel,
+              maxLabel,
               textAlign: TextAlign.right,
               style: const TextStyle(
                 fontWeight: FontWeight.bold,

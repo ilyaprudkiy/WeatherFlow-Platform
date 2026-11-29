@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weather_app/feature/auth/domain/use_cases/auth_use_cases.dart';
-import '../../../../core/result/result.dart';
 
 abstract class AuthState {}
 
@@ -46,40 +45,39 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> signUp(
-      String email, String password, String repeatPassword) async {
+    String email,
+    String password,
+    String repeatPassword,
+  ) async {
     emit(LoadingState());
     final res = await useCase.signUp(
-        password: password, email: email, repeatPassword: repeatPassword);
-    switch (res) {
-      case Ok():
-        emit(AuthorizedState());
-      case Err():
-        emit(ErrorState(res.failure.message, 'AuthCubit.signUp'));
-    }
+      password: password,
+      email: email,
+      repeatPassword: repeatPassword,
+    );
+    res.fold(
+      (failure) => emit(ErrorState(failure.message, 'AuthCubit.signUp')),
+      (_) => emit(AuthorizedState()),
+    );
   }
 
   Future<void> login(String email, String password) async {
     emit(LoadingState());
     final res = await useCase.login(password: password, email: email);
-    switch (res) {
-      case Ok():
-        emit(AuthorizedState());
-      case Err():
-        emit(ErrorState(res.failure.message, 'AuthCubit.login'));
-    }
+    res.fold(
+      (failure) => emit(ErrorState(failure.message, 'AuthCubit.login')),
+      (_) => emit(AuthorizedState()),
+    );
   }
 
   Future<void> logout() async {
     final session = _getSession();
     if (session != null) {
       final res = await useCase.logout();
-
-      switch (res) {
-        case Ok():
-          emit(NotAuthorizedState());
-        case Err():
-          emit(ErrorState(res.failure.message, 'AuthCubit.logout'));
-      }
+      res.fold(
+        (failure) => emit(ErrorState(failure.message, 'AuthCubit.logout')),
+        (_) => emit(NotAuthorizedState()),
+      );
     }
   }
 }

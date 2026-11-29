@@ -99,6 +99,7 @@ flutter:
     - assets/images/social_google.png
     - assets/images/social_instagram.png
     - assets/images/social_facebook.png
+    - assets/cities/us/new_york/dusk.webp
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

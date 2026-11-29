@@ -46,8 +46,7 @@ class WeatherScreenState {
           error == other.error;
 
   @override
-  int get hashCode =>
-      Object.hash(
+  int get hashCode => Object.hash(
         currentWeather,
         hourlyForecast,
         dailyForecast,
@@ -68,6 +67,8 @@ class WeatherScreenState {
     bool? isLoading,
     int? selectedHourIndex,
     bool clearError = false,
+    bool clearHourly = false,
+    bool clearDaily = false,
   }) {
     return WeatherScreenState(
       isLoading: isLoading ?? this.isLoading,
@@ -75,8 +76,9 @@ class WeatherScreenState {
           showNotificationWindow ?? this.showNotificationWindow,
       debugMessage: debugMessage ?? this.debugMessage,
       currentWeather: currentWeather ?? this.currentWeather,
-      hourlyForecast: hourlyForecast ?? this.hourlyForecast,
-      dailyForecast: dailyForecast ?? this.dailyForecast,
+      hourlyForecast:
+          clearHourly ? null : (hourlyForecast ?? this.hourlyForecast),
+      dailyForecast: clearDaily ? null : (dailyForecast ?? this.dailyForecast),
       error: clearError ? null : (error ?? this.error),
       selectedHourIndex: selectedHourIndex ?? this.selectedHourIndex,
     );
@@ -108,7 +110,7 @@ class WeatherScreenCubit extends Cubit<WeatherScreenState> {
     emit(state.copyWith(isLoading: true, clearError: true));
 
     final result = await useCase.getWeatherByCityName(city);
-    result.fold((failure) {
+    await result.fold((failure) async {
       emit(state.copyWith(
         isLoading: false,
         error: failure.message,
@@ -119,6 +121,33 @@ class WeatherScreenCubit extends Cubit<WeatherScreenState> {
         isLoading: false,
         currentWeather: weather,
         showNotificationWindow: false,
+        clearHourly: true,
+        clearDaily: true,
+      ));
+      await _loadForecasts(weather.lat, weather.lon);
+    });
+  }
+
+  /// Reloads the current city and keeps the last forecast until new data arrives.
+  Future<void> refresh() async {
+    final current = state.currentWeather;
+    if (current == null) {
+      await getDefaultCityWeather();
+      return;
+    }
+
+    emit(state.copyWith(isLoading: true, clearError: true));
+    final result = await useCase.getWeatherByCityName(current.cityName);
+    await result.fold((failure) async {
+      emit(state.copyWith(
+        isLoading: false,
+        error: failure.message,
+        debugMessage: 'WeatherCubit.refresh',
+      ));
+    }, (weather) async {
+      emit(state.copyWith(
+        isLoading: false,
+        currentWeather: weather,
       ));
       await _loadForecasts(weather.lat, weather.lon);
     });
@@ -146,6 +175,8 @@ class WeatherScreenCubit extends Cubit<WeatherScreenState> {
           isLoading: false,
           currentWeather: weather,
           showNotificationWindow: false,
+          clearHourly: true,
+          clearDaily: true,
         ));
         await _loadForecasts(weather.lat, weather.lon);
       },
@@ -174,6 +205,8 @@ class WeatherScreenCubit extends Cubit<WeatherScreenState> {
           currentWeather: weather,
           isLoading: false,
           showNotificationWindow: false,
+          clearHourly: true,
+          clearDaily: true,
         ));
         await _loadForecasts(weather.lat, weather.lon);
       },

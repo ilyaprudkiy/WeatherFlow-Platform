@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/di/service_locator.dart';
 import 'package:weather_app/core/navigation/auth_navigation.dart';
+import 'package:weather_app/core/theme/app_colors.dart';
 import 'package:weather_app/core/widgets/app_snackbar.dart';
 import 'package:weather_app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:weather_app/feature/city_search/domain/entity/city_weather_card_entity.dart';
@@ -70,8 +71,9 @@ class _WeatherMainShellState extends State<WeatherMainShell> {
                     }
                   },
                   child: Scaffold(
-                    backgroundColor:
-                        Theme.of(shellContext).scaffoldBackgroundColor,
+                    backgroundColor: _selectedTab == 0
+                        ? AppColors.homeCanvas
+                        : Theme.of(shellContext).scaffoldBackgroundColor,
                     body: _buildTabBody(shellContext),
                     bottomNavigationBar: WeatherBottomNavBar(
                       selectedIndex: _selectedTab,
@@ -91,7 +93,10 @@ class _WeatherMainShellState extends State<WeatherMainShell> {
   Widget _buildTabBody(BuildContext shellContext) {
     switch (_selectedTab) {
       case 0:
-        return const WeatherScreenWidget();
+        return WeatherScreenWidget(
+          onChooseCity: () => _onTabSelected(shellContext, 1),
+          onOpenForecast: () => _onTabSelected(shellContext, 3),
+        );
       case 1:
         return CitySearchScreen(
           onCitySelected: (card) => _onCitySelected(shellContext, card),

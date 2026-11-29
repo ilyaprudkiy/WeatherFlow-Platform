@@ -13,6 +13,11 @@ import 'package:weather_app/feature/city_search/data/repositories/city_search_re
 import 'package:weather_app/feature/city_search/domain/repository/city_search_repository.dart';
 import 'package:weather_app/feature/city_search/domain/use_cases/city_search_use_case.dart';
 import 'package:weather_app/feature/city_search/presentation/city_search_screen/cubit/city_search_cubit.dart';
+import 'package:weather_app/feature/saved_cities/data/data_sources/saved_cities_local_data_source.dart';
+import 'package:weather_app/feature/saved_cities/data/repositories/saved_cities_repository_impl.dart';
+import 'package:weather_app/feature/saved_cities/domain/repository/saved_cities_repository.dart';
+import 'package:weather_app/feature/saved_cities/domain/use_cases/saved_cities_use_case.dart';
+import 'package:weather_app/feature/saved_cities/presentation/cubit/saved_cities_cubit.dart';
 import 'package:weather_app/feature/settings/data/data_sources/settings_local_data_source.dart';
 import 'package:weather_app/feature/settings/data/repositories/settings_repository_impl.dart';
 import 'package:weather_app/feature/settings/domain/repository/settings_repository.dart';
@@ -51,6 +56,12 @@ Future<void> initServiceLocator() async {
   sl.registerFactory<CitySearchCubit>(
     () => CitySearchCubit(sl<CitySearchUseCase>()),
   );
+  sl.registerLazySingleton<SavedCitiesCubit>(
+    () => SavedCitiesCubit(
+      sl<SavedCitiesUseCase>(),
+      sl<WeatherUseCase>(),
+    ),
+  );
 
   sl.registerLazySingleton<AuthUseCase>(
       () => AuthUseCase(sl<AuthRepository>(), sl<AuthValidator>()));
@@ -85,6 +96,16 @@ Future<void> initServiceLocator() async {
     ),
   );
   sl.registerLazySingleton(() => RecentCitiesLocalDataSource());
+
+  sl.registerLazySingleton<SavedCitiesLocalDataSource>(
+    () => SavedCitiesLocalDataSource(),
+  );
+  sl.registerLazySingleton<SavedCitiesRepository>(
+    () => SavedCitiesRepositoryImpl(sl<SavedCitiesLocalDataSource>()),
+  );
+  sl.registerLazySingleton<SavedCitiesUseCase>(
+    () => SavedCitiesUseCase(sl<SavedCitiesRepository>()),
+  );
 
   sl.registerLazySingleton<WeatherRemoteDataSource>(
       () => WeatherRemoteDataSourceImpl(sl<WeatherApiClient>()));

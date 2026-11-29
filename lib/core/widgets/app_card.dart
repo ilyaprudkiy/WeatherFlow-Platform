@@ -18,7 +18,11 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: AppDecorations.card(color: color, radius: radius ?? 18),
+      decoration: AppDecorations.card(
+        context,
+        color: color,
+        radius: radius ?? 18,
+      ),
       child: padding != null ? Padding(padding: padding!, child: child) : child,
     );
   }
@@ -29,6 +33,11 @@ class AppCardDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Divider(height: 1, thickness: 1);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Divider(
+      height: 1,
+      thickness: 1,
+      color: dark ? const Color(0xFF2A3648) : null,
+    );
   }
 }

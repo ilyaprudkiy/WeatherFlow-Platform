@@ -62,13 +62,14 @@ Shared building blocks: `AuthScaffold`, `AuthGlassField`, `AuthGlassButton`, `Au
 - Saved cities tab with Hive persistence + weather star toggle
 - Domain entities free of data models (`LocationEntity`, hour/day entities)
 - API keys via `--dart-define` / local `.env` (`scripts/run_with_env.sh`)
+- Unit tests for validators, auth/saved-cities use cases, settings cubit, mappers
 - GetIt, repositories, use cases, named routes + `ScreenFactory`
 
 ### In progress
 - Remaining bottom-nav tab (forecast details placeholder)
 
 ### Next
-- Unit tests · dark theme polish
+- Dark theme polish
 - Real social providers (buttons are UI-ready)
 - Weather alerts delivery (preference is stored)
 
@@ -123,6 +124,10 @@ flutter run \
 ```
 
 Optional: `SUPABASE_URL` (defaults to the project URL). Never commit `.env`.
+
+```bash
+flutter test
+```
 
 ---
 

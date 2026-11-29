@@ -63,13 +63,14 @@ Shared building blocks: `AuthScaffold`, `AuthGlassField`, `AuthGlassButton`, `Au
 - Domain entities free of data models (`LocationEntity`, hour/day entities)
 - API keys via `--dart-define` / local `.env` (`scripts/run_with_env.sh`)
 - Unit tests for validators, auth/saved-cities use cases, settings cubit, mappers
+- Dark theme polish (shell, settings, search, saved cities, 7-day forecast)
 - GetIt, repositories, use cases, named routes + `ScreenFactory`
 
 ### In progress
-- Remaining bottom-nav tab (forecast details placeholder)
+- —
 
 ### Next
-- Dark theme polish
+- Remaining bottom-nav tab (forecast details)
 - Real social providers (buttons are UI-ready)
 - Weather alerts delivery (preference is stored)
 

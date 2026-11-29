@@ -1,6 +1,6 @@
 import 'package:weather_app/feature/weather/domain/entity/weather_entity.dart';
 
-enum CityCardKind { currentLocation, recent, popular }
+enum CityCardKind { currentLocation, recent, popular, saved }
 
 class CityWeatherCardEntity {
   final String id;

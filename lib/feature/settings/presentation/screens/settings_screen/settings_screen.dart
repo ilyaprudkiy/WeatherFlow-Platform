@@ -99,7 +99,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                       label: 'Saved Cities',
                       onTap: () => _showInfo(
                         context,
-                        'Quick access to cities you saved in the app.',
+                        'Open the bookmark tab to manage cities you starred.',
                       ),
                     ),
                     const SizedBox(height: 12),

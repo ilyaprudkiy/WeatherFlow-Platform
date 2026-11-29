@@ -3,10 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/di/service_locator.dart';
 import 'package:weather_app/core/navigation/auth_navigation.dart';
 import 'package:weather_app/core/theme/app_colors.dart';
+import 'package:weather_app/core/widgets/app_snackbar.dart';
 import 'package:weather_app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:weather_app/feature/city_search/domain/entity/city_weather_card_entity.dart';
 import 'package:weather_app/feature/city_search/presentation/city_search_screen/city_search_screen.dart';
 import 'package:weather_app/feature/city_search/presentation/city_search_screen/cubit/city_search_cubit.dart';
+import 'package:weather_app/feature/saved_cities/presentation/cubit/saved_cities_cubit.dart';
+import 'package:weather_app/feature/saved_cities/presentation/cubit/saved_cities_state.dart';
+import 'package:weather_app/feature/saved_cities/presentation/saved_cities_screen.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/cubit/weather_screen_cubit.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/weather_screen.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/widgets/geo_permission_dialog.dart';
@@ -22,6 +26,7 @@ class WeatherMainShell extends StatefulWidget {
 class _WeatherMainShellState extends State<WeatherMainShell> {
   int _selectedTab = 0;
   bool _citySearchInitialized = false;
+  bool _savedCitiesInitialized = false;
   bool _geoDialogOpen = false;
 
   @override
@@ -34,6 +39,9 @@ class _WeatherMainShellState extends State<WeatherMainShell> {
         BlocProvider<CitySearchCubit>(
           create: (_) => sl<CitySearchCubit>(),
         ),
+        BlocProvider<SavedCitiesCubit>.value(
+          value: sl<SavedCitiesCubit>(),
+        ),
       ],
       child: Builder(
         builder: (shellContext) {
@@ -44,12 +52,33 @@ class _WeatherMainShellState extends State<WeatherMainShell> {
               listenWhen: (prev, curr) =>
                   curr.showNotificationWindow && !prev.showNotificationWindow,
               listener: (_, __) => _openGeoDialog(shellContext),
-              child: Scaffold(
-                backgroundColor: AppColors.scaffold,
-                body: _buildTabBody(shellContext),
-                bottomNavigationBar: WeatherBottomNavBar(
-                  selectedIndex: _selectedTab,
-                  onSelected: (index) => _onTabSelected(shellContext, index),
+              child: BlocListener<WeatherScreenCubit, WeatherScreenState>(
+                listenWhen: (prev, curr) =>
+                    prev.currentWeather?.cityName !=
+                    curr.currentWeather?.cityName,
+                listener: (context, state) {
+                  context
+                      .read<SavedCitiesCubit>()
+                      .syncSavedFlag(state.currentWeather?.cityName);
+                },
+                child: BlocListener<SavedCitiesCubit, SavedCitiesState>(
+                  listenWhen: (prev, curr) =>
+                      curr.statusMessage != null &&
+                      curr.statusMessage != prev.statusMessage,
+                  listener: (context, state) {
+                    if (state.statusMessage != null) {
+                      context.showAppSnackBar(state.statusMessage!);
+                    }
+                  },
+                  child: Scaffold(
+                    backgroundColor: AppColors.scaffold,
+                    body: _buildTabBody(shellContext),
+                    bottomNavigationBar: WeatherBottomNavBar(
+                      selectedIndex: _selectedTab,
+                      onSelected: (index) =>
+                          _onTabSelected(shellContext, index),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -68,7 +97,9 @@ class _WeatherMainShellState extends State<WeatherMainShell> {
           onCitySelected: (card) => _onCitySelected(shellContext, card),
         );
       case 2:
-        return const _ShellPlaceholder(title: 'Saved cities');
+        return SavedCitiesScreen(
+          onCitySelected: (card) => _onCitySelected(shellContext, card),
+        );
       case 3:
         return const _ShellPlaceholder(title: 'Forecast details');
       default:
@@ -82,6 +113,13 @@ class _WeatherMainShellState extends State<WeatherMainShell> {
     if (index == 1 && !_citySearchInitialized) {
       _citySearchInitialized = true;
       shellContext.read<CitySearchCubit>().load();
+    }
+
+    if (index == 2) {
+      if (!_savedCitiesInitialized) {
+        _savedCitiesInitialized = true;
+      }
+      shellContext.read<SavedCitiesCubit>().load();
     }
   }
 

@@ -35,6 +35,7 @@ class SettingsWeatherPreferencesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return SettingsCard(
       child: Column(
         children: [
@@ -47,14 +48,16 @@ class SettingsWeatherPreferencesCard extends StatelessWidget {
                 children: [
                   Text(
                     'Weather Preferences',
-                    style: AppTextStyles.settingsSectionTitle,
+                    style: AppTextStyles.settingsSectionTitle.copyWith(
+                      color: scheme.onSurface,
+                    ),
                   ),
                   const Spacer(),
                   Icon(
                     expanded
                         ? Icons.keyboard_arrow_up
                         : Icons.keyboard_arrow_down,
-                    color: Colors.black54,
+                    color: scheme.onSurfaceVariant,
                   ),
                 ],
               ),

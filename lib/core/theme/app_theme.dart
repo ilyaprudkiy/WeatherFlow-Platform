@@ -13,6 +13,7 @@ abstract final class AppTheme {
           secondary: AppColors.primary,
           brightness: Brightness.light,
         ),
+        cardColor: AppColors.surface,
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             elevation: 4,
@@ -43,19 +44,31 @@ abstract final class AppTheme {
           thickness: 1,
           space: 1,
         ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: AppColors.surface,
+        ),
       );
 
   static ThemeData get dark => ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0B1220),
+        scaffoldBackgroundColor: AppColors.scaffoldDark,
+        cardColor: AppColors.surfaceDark,
         colorScheme: ColorScheme.fromSeed(
           seedColor: AppColors.primaryDark,
           primary: AppColors.authLinkBlue,
           secondary: AppColors.primary,
           brightness: Brightness.dark,
-          surface: const Color(0xFF152033),
+          surface: AppColors.surfaceDark,
+          onSurface: AppColors.textOnDark,
+          onSurfaceVariant: AppColors.textSecondaryOnDark,
         ),
+        iconTheme: const IconThemeData(color: AppColors.textOnDark),
+        textTheme: Typography.material2021().white.apply(
+              bodyColor: AppColors.textOnDark,
+              displayColor: AppColors.textOnDark,
+            ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             elevation: 4,
@@ -82,9 +95,29 @@ abstract final class AppTheme {
           ),
         ),
         dividerTheme: const DividerThemeData(
-          color: Color(0xFF2A3648),
+          color: AppColors.dividerDark,
           thickness: 1,
           space: 1,
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: AppColors.surfaceDark,
+          hintStyle: const TextStyle(color: AppColors.textMutedOnDark),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            borderSide: const BorderSide(color: AppColors.dividerDark),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            borderSide: const BorderSide(color: AppColors.dividerDark),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            borderSide: const BorderSide(
+              color: AppColors.authLinkBlue,
+              width: 1.5,
+            ),
+          ),
         ),
       );
 }

@@ -68,7 +68,9 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
                           state.isSearching
                               ? 'No cities match your search'
                               : 'No cities to show',
-                          style: TextStyle(color: Colors.grey.shade600),
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       );
                     }

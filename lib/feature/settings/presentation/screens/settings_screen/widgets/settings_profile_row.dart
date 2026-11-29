@@ -10,6 +10,8 @@ class SettingsProfileRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final avatarUrl = Supabase.instance.client.auth.currentUser
         ?.userMetadata?['avatar_url'];
 
@@ -19,12 +21,18 @@ class SettingsProfileRow extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 26,
-            backgroundColor: AppColors.avatarBackground,
+            backgroundColor: dark
+                ? AppColors.avatarBackgroundDark
+                : AppColors.avatarBackground,
             backgroundImage: avatarUrl is String && avatarUrl.isNotEmpty
                 ? NetworkImage(avatarUrl)
                 : null,
             child: avatarUrl is! String || avatarUrl.isEmpty
-                ? const Icon(Icons.person, color: Colors.black45, size: 28)
+                ? Icon(
+                    Icons.person,
+                    color: scheme.onSurfaceVariant,
+                    size: 28,
+                  )
                 : null,
           ),
           const SizedBox(width: 14),
@@ -32,13 +40,18 @@ class SettingsProfileRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: AppTextStyles.settingsProfileName),
+                Text(
+                  name,
+                  style: AppTextStyles.settingsProfileName.copyWith(
+                    color: scheme.onSurface,
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Text(
                   'Edit profile',
                   style: TextStyle(
                     fontSize: 13,
-                    color: Colors.grey.shade600,
+                    color: scheme.onSurfaceVariant,
                   ),
                 ),
               ],

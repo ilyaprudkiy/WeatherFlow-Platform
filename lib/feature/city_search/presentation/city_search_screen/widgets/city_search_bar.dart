@@ -14,27 +14,44 @@ class CitySearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+
     return TextField(
       controller: controller,
       onChanged: onChanged,
+      style: TextStyle(color: scheme.onSurface),
       decoration: InputDecoration(
         hintText: 'Search city',
-        hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 16),
-        prefixIcon: Icon(Icons.search_rounded, color: Colors.grey.shade600),
+        hintStyle: TextStyle(
+          color: scheme.onSurfaceVariant,
+          fontSize: 16,
+        ),
+        prefixIcon: Icon(
+          Icons.search_rounded,
+          color: scheme.onSurfaceVariant,
+        ),
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: dark ? AppColors.surfaceDark : AppColors.surface,
         contentPadding: const EdgeInsets.symmetric(vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          borderSide: BorderSide(color: Colors.grey.shade300),
+          borderSide: BorderSide(
+            color: dark ? AppColors.dividerDark : Colors.grey.shade300,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          borderSide: BorderSide(color: Colors.grey.shade300),
+          borderSide: BorderSide(
+            color: dark ? AppColors.dividerDark : Colors.grey.shade300,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: BorderSide(
+            color: dark ? AppColors.authLinkBlue : AppColors.primary,
+            width: 1.5,
+          ),
         ),
       ),
     );

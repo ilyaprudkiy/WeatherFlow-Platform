@@ -17,6 +17,7 @@ class SettingsActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return SettingsCard(
       child: Material(
         color: Colors.transparent,
@@ -27,17 +28,19 @@ class SettingsActionCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
             child: Row(
               children: [
-                Icon(icon, size: 22, color: Colors.black87),
+                Icon(icon, size: 22, color: scheme.onSurface),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
                     label,
-                    style: AppTextStyles.settingsRow,
+                    style: AppTextStyles.settingsRow.copyWith(
+                      color: scheme.onSurface,
+                    ),
                   ),
                 ),
                 Icon(
                   Icons.chevron_right,
-                  color: Colors.grey.shade500,
+                  color: scheme.onSurfaceVariant,
                 ),
               ],
             ),

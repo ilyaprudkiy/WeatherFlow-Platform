@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/di/service_locator.dart';
 import 'package:weather_app/core/navigation/auth_navigation.dart';
-import 'package:weather_app/core/theme/app_colors.dart';
 import 'package:weather_app/core/widgets/app_snackbar.dart';
 import 'package:weather_app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:weather_app/feature/city_search/domain/entity/city_weather_card_entity.dart';
@@ -71,7 +70,8 @@ class _WeatherMainShellState extends State<WeatherMainShell> {
                     }
                   },
                   child: Scaffold(
-                    backgroundColor: AppColors.scaffold,
+                    backgroundColor:
+                        Theme.of(shellContext).scaffoldBackgroundColor,
                     body: _buildTabBody(shellContext),
                     bottomNavigationBar: WeatherBottomNavBar(
                       selectedIndex: _selectedTab,
@@ -160,13 +160,14 @@ class _ShellPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurface;
     return Center(
       child: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
+          color: color,
         ),
       ),
     );

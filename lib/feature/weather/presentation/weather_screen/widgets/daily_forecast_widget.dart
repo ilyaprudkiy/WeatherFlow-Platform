@@ -6,7 +6,7 @@ import 'package:weather_app/core/theme/app_decorations.dart';
 import 'package:weather_app/core/utils/temperature_formatter.dart';
 import 'package:weather_app/core/widgets/section_header.dart';
 import 'package:weather_app/feature/settings/presentation/cubit/settings_cubit.dart';
-import 'package:weather_app/feature/weather/data/models/weather_daily_forecast_model.dart';
+import 'package:weather_app/feature/weather/domain/entity/weather_daily_entity.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/cubit/weather_screen_cubit.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/utils/weather_icon_helper.dart';
 
@@ -17,6 +17,7 @@ class DailyForecastWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final days = context.watch<WeatherScreenCubit>().state.dailyForecast?.days ?? [];
     final useCelsius = context.watch<SettingsCubit>().state.useCelsius;
+    final dark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,7 +31,7 @@ class DailyForecastWidget extends StatelessWidget {
           )
         else
           Container(
-            decoration: AppDecorations.forecastListCard,
+            decoration: AppDecorations.forecastListCard(context),
             child: Column(
               children: List.generate(
                 days.length.clamp(0, 7),
@@ -51,7 +52,9 @@ class DailyForecastWidget extends StatelessWidget {
                           child: Divider(
                             height: 1,
                             thickness: 1,
-                            color: Colors.grey.shade300.withValues(alpha: 0.7),
+                            color: dark
+                                ? AppColors.dividerDark
+                                : Colors.grey.shade300.withValues(alpha: 0.7),
                           ),
                         ),
                     ],
@@ -64,12 +67,12 @@ class DailyForecastWidget extends StatelessWidget {
     );
   }
 
-  double _globalMin(List<WeatherDailyItem> days) {
+  double _globalMin(List<WeatherDailyEntity> days) {
     if (days.isEmpty) return 0;
     return days.map((d) => d.minCelsius).reduce((a, b) => a < b ? a : b);
   }
 
-  double _globalMax(List<WeatherDailyItem> days) {
+  double _globalMax(List<WeatherDailyEntity> days) {
     if (days.isEmpty) return 30;
     return days.map((d) => d.maxCelsius).reduce((a, b) => a > b ? a : b);
   }
@@ -84,7 +87,7 @@ class _DailyRow extends StatelessWidget {
     required this.useCelsius,
   });
 
-  final WeatherDailyItem day;
+  final WeatherDailyEntity day;
   final bool isToday;
   final double globalMin;
   final double globalMax;
@@ -92,6 +95,8 @@ class _DailyRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final dayLabel = isToday ? 'Today' : DateFormat('EEE').format(day.date);
     final dateLabel = DateFormat('MMM d').format(day.date);
     final range = globalMax - globalMin;
@@ -120,14 +125,18 @@ class _DailyRow extends StatelessWidget {
               children: [
                 Text(
                   dayLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
+                    color: scheme.onSurface,
                   ),
                 ),
                 Text(
                   dateLabel,
-                  style: const TextStyle(color: Colors.black45, fontSize: 12),
+                  style: TextStyle(
+                    color: scheme.onSurfaceVariant,
+                    fontSize: 12,
+                  ),
                 ),
               ],
             ),
@@ -138,7 +147,10 @@ class _DailyRow extends StatelessWidget {
             width: 36,
             child: Text(
               minLabel,
-              style: const TextStyle(color: Colors.black45, fontSize: 14),
+              style: TextStyle(
+                color: scheme.onSurfaceVariant,
+                fontSize: 14,
+              ),
             ),
           ),
           Expanded(
@@ -149,7 +161,9 @@ class _DailyRow extends StatelessWidget {
                     Container(
                       height: 4,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE8EDF2),
+                        color: dark
+                            ? AppColors.forecastTrackDark
+                            : const Color(0xFFE8EDF2),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -180,9 +194,10 @@ class _DailyRow extends StatelessWidget {
             child: Text(
               maxLabel,
               textAlign: TextAlign.right,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
+                color: scheme.onSurface,
               ),
             ),
           ),

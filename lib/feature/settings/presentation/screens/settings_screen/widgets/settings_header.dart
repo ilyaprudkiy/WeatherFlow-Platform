@@ -8,6 +8,7 @@ class SettingsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 8, 16, 8),
       child: Row(
@@ -15,9 +16,12 @@ class SettingsHeader extends StatelessWidget {
           IconButton(
             onPressed: onBack,
             icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-            color: AppTextStyles.settingsScreenTitle.color,
+            color: onSurface,
           ),
-          Text('Settings', style: AppTextStyles.settingsScreenTitle),
+          Text(
+            'Settings',
+            style: AppTextStyles.settingsScreenTitle.copyWith(color: onSurface),
+          ),
         ],
       ),
     );

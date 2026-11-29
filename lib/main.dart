@@ -26,6 +26,14 @@ class _BootstrapAppState extends State<BootstrapApp> {
   late final Future<void> _initFuture;
 
   Future<void> _init() async {
+    if (!Configuration.hasRequiredSecrets) {
+      throw StateError(
+        'Missing OPENWEATHER_API_KEY or SUPABASE_ANON_KEY. '
+        'Copy .env.example → .env and run via scripts/run_with_env.sh, '
+        'or pass --dart-define for each key.',
+      );
+    }
+
     await Hive.initFlutter();
 
     await Supabase.initialize(

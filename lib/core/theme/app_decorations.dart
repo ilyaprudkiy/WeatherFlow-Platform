@@ -4,19 +4,38 @@ import 'app_radius.dart';
 import 'app_shadows.dart';
 
 abstract final class AppDecorations {
-  static BoxDecoration card({Color? color, double radius = AppRadius.lg}) =>
-      BoxDecoration(
-        color: color ?? AppColors.surface,
-        borderRadius: BorderRadius.circular(radius),
-        boxShadow: AppShadows.card(),
-      );
+  static bool _isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
 
-  static BoxDecoration forecastListCard = BoxDecoration(
-    color: AppColors.forecastBackground,
-    borderRadius: BorderRadius.circular(AppRadius.xxl),
-    border: Border.all(color: AppColors.forecastBorder),
-    boxShadow: AppShadows.card(alpha: 0.05),
-  );
+  static BoxDecoration card(
+    BuildContext context, {
+    Color? color,
+    double radius = AppRadius.lg,
+  }) {
+    final dark = _isDark(context);
+    return BoxDecoration(
+      color: color ?? (dark ? AppColors.surfaceDark : AppColors.surface),
+      borderRadius: BorderRadius.circular(radius),
+      boxShadow: AppShadows.card(alpha: dark ? 0.35 : 0.12),
+      border: dark
+          ? Border.all(color: AppColors.dividerDark.withValues(alpha: 0.8))
+          : null,
+    );
+  }
+
+  static BoxDecoration forecastListCard(BuildContext context) {
+    final dark = _isDark(context);
+    return BoxDecoration(
+      color: dark
+          ? AppColors.forecastBackgroundDark
+          : AppColors.forecastBackground,
+      borderRadius: BorderRadius.circular(AppRadius.xxl),
+      border: Border.all(
+        color: dark ? AppColors.forecastBorderDark : AppColors.forecastBorder,
+      ),
+      boxShadow: AppShadows.card(alpha: dark ? 0.25 : 0.05),
+    );
+  }
 
   static BoxDecoration weatherMetricsCard = BoxDecoration(
     color: AppColors.weatherSlateWithAlpha(0.95),

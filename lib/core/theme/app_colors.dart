@@ -13,6 +13,19 @@ abstract final class AppColors {
   static const scaffold = Colors.white;
   static const surface = Colors.white;
 
+  // Dark surfaces (settings / shell / cards)
+  static const scaffoldDark = Color(0xFF0B1220);
+  static const surfaceDark = Color(0xFF152033);
+  static const settingsBackgroundDark = scaffoldDark;
+  static const avatarBackgroundDark = Color(0xFF243044);
+  static const forecastBackgroundDark = Color(0xFF152033);
+  static const forecastBorderDark = Color(0xFF2A3648);
+  static const forecastTrackDark = Color(0xFF374151);
+  static const textOnDark = Color(0xFFF3F4F6);
+  static const textSecondaryOnDark = Color(0xFF9CA3AF);
+  static const textMutedOnDark = Color(0xFF9CA3AF);
+  static const dividerDark = Color(0xFF2A3648);
+
   // Auth
   static const welcomeGradientTop = Color(0xFFE0EAFC);
   static const welcomeGradientBottom = Color(0xFFCFDEF3);

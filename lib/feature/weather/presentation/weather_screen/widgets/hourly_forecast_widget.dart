@@ -7,7 +7,7 @@ import 'package:weather_app/core/theme/app_shadows.dart';
 import 'package:weather_app/core/utils/temperature_formatter.dart';
 import 'package:weather_app/core/widgets/section_header.dart';
 import 'package:weather_app/feature/settings/presentation/cubit/settings_cubit.dart';
-import 'package:weather_app/feature/weather/data/models/weather_hours_model.dart';
+import 'package:weather_app/feature/weather/domain/entity/weather_hour_entity.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/cubit/weather_screen_cubit.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/utils/weather_icon_helper.dart';
 
@@ -60,7 +60,7 @@ class HourlyForecastWidget extends StatelessWidget {
     );
   }
 
-  String _hourLabel(WeatherHourItem hour, int index) {
+  String _hourLabel(WeatherHourEntity hour, int index) {
     if (index == 0) return 'Now';
     final date = DateTime.fromMillisecondsSinceEpoch(hour.dataTime * 1000);
     return DateFormat('ha').format(date);

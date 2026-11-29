@@ -1,11 +1,11 @@
-import '../../data/models/weather_hours_model.dart';
+import 'package:weather_app/feature/weather/domain/entity/weather_hour_entity.dart';
 
 class WeatherHoursEntity {
   final String timezone;
   final int timezoneOffset;
-  final List<WeatherHourItem> hours;
+  final List<WeatherHourEntity> hours;
 
-  WeatherHoursEntity({
+  const WeatherHoursEntity({
     required this.timezone,
     required this.timezoneOffset,
     required this.hours,

@@ -1,14 +1,26 @@
+/// App configuration loaded from compile-time environment (`--dart-define`).
+///
+/// Pass secrets via `scripts/run_with_env.sh` (reads local `.env`) or:
+/// `flutter run --dart-define=OPENWEATHER_API_KEY=... --dart-define=SUPABASE_ANON_KEY=...`
 class Configuration {
-  static const String apiKey = '4547edf8a3e4e65f3b6dadaaa4831fdb';
+  static const String apiKey = String.fromEnvironment('OPENWEATHER_API_KEY');
+
+  static const String anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  static const String urlSupabase = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: 'https://ijqugaqrpljhmilinlol.supabase.co',
+  );
+
+  /// True when required secrets were provided at build time.
+  static bool get hasRequiredSecrets =>
+      apiKey.isNotEmpty && anonKey.isNotEmpty;
 
   static String hostGeo({
     required double lat,
     required double lon,
   }) =>
       'https://api.openweathermap.org/data/2.5/weather?lat=$lat&lon=$lon&appid=$apiKey';
-  static const String anonKey =
-      'sb_publishable_fDgWW7zxCoJaP44W3AAV1Q_1n3oSw1Y';
-  static const String urlSupabase = 'https://ijqugaqrpljhmilinlol.supabase.co';
 
   static String hostCity({required String city}) =>
       'https://api.openweathermap.org/data/2.5/weather?q=$city&appid=$apiKey';

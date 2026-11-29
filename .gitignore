@@ -11,6 +11,11 @@ BACKLOG.md
 .svn/
 migrate_working_dir/
 
+# Local secrets (copy from .env.example)
+.env
+.env.local
+.env.*.local
+
 # IntelliJ related
 *.iml
 *.ipr

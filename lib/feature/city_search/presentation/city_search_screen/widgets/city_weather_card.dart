@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/add_images/images.dart';
 import 'package:weather_app/core/theme/app_radius.dart';
 import 'package:weather_app/core/theme/app_shadows.dart';
 import 'package:weather_app/core/theme/app_text_styles.dart';
+import 'package:weather_app/core/utils/temperature_formatter.dart';
 import 'package:weather_app/feature/city_search/domain/entity/city_weather_card_entity.dart';
 import 'package:weather_app/feature/city_search/presentation/city_search_screen/utils/city_image_helper.dart';
+import 'package:weather_app/feature/settings/presentation/cubit/settings_cubit.dart';
 import 'package:weather_app/feature/weather/presentation/weather_screen/utils/weather_icon_helper.dart';
 
 class CityWeatherCard extends StatelessWidget {
@@ -19,6 +22,12 @@ class CityWeatherCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final useCelsius = context.watch<SettingsCubit>().state.useCelsius;
+    final temperatureLabel = TemperatureFormatter.label(
+      card.temperatureCelsius,
+      useCelsius: useCelsius,
+    );
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
@@ -99,7 +108,7 @@ class CityWeatherCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                card.temperatureLabel,
+                                temperatureLabel,
                                 style: AppTextStyles.sectionTitle.copyWith(
                                   fontSize: 20,
                                   color: Colors.white,

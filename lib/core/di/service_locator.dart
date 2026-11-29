@@ -13,6 +13,10 @@ import 'package:weather_app/feature/city_search/data/repositories/city_search_re
 import 'package:weather_app/feature/city_search/domain/repository/city_search_repository.dart';
 import 'package:weather_app/feature/city_search/domain/use_cases/city_search_use_case.dart';
 import 'package:weather_app/feature/city_search/presentation/city_search_screen/cubit/city_search_cubit.dart';
+import 'package:weather_app/feature/settings/data/data_sources/settings_local_data_source.dart';
+import 'package:weather_app/feature/settings/data/repositories/settings_repository_impl.dart';
+import 'package:weather_app/feature/settings/domain/repository/settings_repository.dart';
+import 'package:weather_app/feature/settings/presentation/cubit/settings_cubit.dart';
 import 'package:weather_app/feature/weather/data/api_client/weather_api_client.dart';
 import 'package:weather_app/feature/weather/data/data_sources/services/default_city_service.dart';
 import 'package:weather_app/feature/weather/data/data_sources/services/location_service.dart';
@@ -28,6 +32,16 @@ import '../../feature/auth/presentation/cubit/auth_cubit.dart';
 final sl = GetIt.instance;
 
 Future<void> initServiceLocator() async {
+  sl.registerLazySingleton<SettingsLocalDataSource>(
+    () => SettingsLocalDataSource(),
+  );
+  sl.registerLazySingleton<SettingsRepository>(
+    () => SettingsRepositoryImpl(sl<SettingsLocalDataSource>()),
+  );
+  sl.registerLazySingleton<SettingsCubit>(
+    () => SettingsCubit(sl<SettingsRepository>()),
+  );
+
   sl.registerLazySingleton<AuthCubit>(
     () => AuthCubit(sl<AuthUseCase>()),
   );

@@ -6,7 +6,7 @@ class CityWeatherCardEntity {
   final String id;
   final String title;
   final String subtitle;
-  final String temperatureLabel;
+  final double temperatureCelsius;
   final String weatherDescription;
   final String iconCode;
   final CityCardKind kind;
@@ -18,7 +18,7 @@ class CityWeatherCardEntity {
     required this.id,
     required this.title,
     required this.subtitle,
-    required this.temperatureLabel,
+    required this.temperatureCelsius,
     required this.weatherDescription,
     required this.iconCode,
     required this.kind,
@@ -40,7 +40,7 @@ class CityWeatherCardEntity {
       id: '${weather.cityName}_${weather.country}_${kind.name}',
       title: title ?? weather.cityName,
       subtitle: '${weather.cityName}, ${weather.country}',
-      temperatureLabel: weather.temperatureRound,
+      temperatureCelsius: weather.temperatureCelsius,
       weatherDescription: description,
       iconCode: weather.iconCode,
       kind: kind,

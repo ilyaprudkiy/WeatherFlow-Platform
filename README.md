@@ -56,18 +56,19 @@ Shared building blocks: `AuthScaffold`, `AuthGlassField`, `AuthGlassButton`, `Au
 - Weather hero, current conditions, metrics, hourly & 7-day forecast
 - Geo permission → location weather or default city
 - City search with recent / popular cards
-- Settings screen (incl. log out)
+- Settings screen (incl. log out) with persisted °C/°F, dark mode, alerts
+- Unified error handling via `dartz` `Either` (auth + weather + city search)
+- Default city locale lookup + geo `deniedForever` handling
 - GetIt, repositories, use cases, named routes + `ScreenFactory`
 
 ### In progress
 - Remaining bottom-nav tabs (favorites / details placeholders)
-- Settings toggles → real app behavior
-- Domain boundaries & unified error handling (`Result` vs `Either`)
+- Domain entities free of data models
 
 ### Next
-- Domain entities free of data models · saved cities persistence · °C/°F  
-- Unit tests · move API keys to env · fix `DefaultCityService` locale bug  
+- Saved cities persistence · unit tests · move API keys to env
 - Real social providers (buttons are UI-ready)
+- Weather alerts delivery (preference is stored)
 
 ---
 

@@ -16,6 +16,7 @@ class CitySearchSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
       child: Row(
@@ -23,7 +24,7 @@ class CitySearchSectionHeader extends StatelessWidget {
           Text(
             title,
             style: AppTextStyles.settingsRow.copyWith(
-              color: AppColors.textSecondary,
+              color: scheme.onSurfaceVariant,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -32,14 +33,20 @@ class CitySearchSectionHeader extends StatelessWidget {
             TextButton(
               onPressed: onAction,
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
+                foregroundColor: Theme.of(context).brightness == Brightness.dark
+                    ? AppColors.authLinkBlue
+                    : AppColors.primary,
                 padding: EdgeInsets.zero,
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Text(
                 actionLabel!,
-                style: AppTextStyles.sectionLink,
+                style: AppTextStyles.sectionLink.copyWith(
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? AppColors.authLinkBlue
+                      : AppColors.primary,
+                ),
               ),
             ),
         ],

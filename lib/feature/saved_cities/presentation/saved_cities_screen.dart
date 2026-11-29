@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:weather_app/core/theme/app_colors.dart';
 import 'package:weather_app/core/theme/app_spacing.dart';
 import 'package:weather_app/core/theme/app_text_styles.dart';
 import 'package:weather_app/core/widgets/app_snackbar.dart';
@@ -19,6 +18,8 @@ class SavedCitiesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -27,13 +28,16 @@ class SavedCitiesScreen extends StatelessWidget {
           children: [
             Text(
               'Saved cities',
-              style: AppTextStyles.sectionTitle.copyWith(fontSize: 22),
+              style: AppTextStyles.sectionTitle.copyWith(
+                fontSize: 22,
+                color: scheme.onSurface,
+              ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               'Cities you bookmark from the weather screen.',
               style: AppTextStyles.settingsRow.copyWith(
-                color: AppColors.textSecondary,
+                color: scheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -58,7 +62,7 @@ class SavedCitiesScreen extends StatelessWidget {
                       child: Text(
                         'No saved cities yet.\nTap the star on the weather screen.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.grey.shade600),
+                        style: TextStyle(color: scheme.onSurfaceVariant),
                       ),
                     );
                   }

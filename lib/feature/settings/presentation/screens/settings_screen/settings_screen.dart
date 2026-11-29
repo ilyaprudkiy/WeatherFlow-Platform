@@ -26,7 +26,7 @@ class SettingsScreen extends StatelessWidget {
         builder: (context, settings) {
           return Scaffold(
             backgroundColor: settings.darkMode
-                ? const Color(0xFF0B1220)
+                ? Theme.of(context).scaffoldBackgroundColor
                 : settingsBackground,
             body: const _SettingsBody(),
           );

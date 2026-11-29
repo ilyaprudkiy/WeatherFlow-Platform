@@ -13,6 +13,7 @@ class SettingsLabelRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -21,9 +22,16 @@ class SettingsLabelRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
           child: Row(
             children: [
-              Expanded(child: Text(label, style: AppTextStyles.settingsRow)),
+              Expanded(
+                child: Text(
+                  label,
+                  style: AppTextStyles.settingsRow.copyWith(
+                    color: scheme.onSurface,
+                  ),
+                ),
+              ),
               if (onTap != null)
-                Icon(Icons.chevron_right, color: Colors.grey.shade500),
+                Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
             ],
           ),
         ),
@@ -46,11 +54,19 @@ class SettingsSwitchRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 10, 12, 10),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: AppTextStyles.settingsRow)),
+          Expanded(
+            child: Text(
+              label,
+              style: AppTextStyles.settingsRow.copyWith(
+                color: scheme.onSurface,
+              ),
+            ),
+          ),
           Switch.adaptive(value: value, onChanged: onChanged),
         ],
       ),
